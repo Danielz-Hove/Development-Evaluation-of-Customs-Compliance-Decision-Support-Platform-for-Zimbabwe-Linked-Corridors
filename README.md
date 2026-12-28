@@ -1,0 +1,2 @@
+# Development-Evaluation-of-Customs-Compliance-Decision-Support-Platform-for-Zimbabwe-Linked-Corridors
+A decision-support platform that helps freight and logistics operators on Zimbabwe-linked Southern African trade corridors calculate cross-border customs duties, check compliance requirements, prepare documentation, and receive border-risk alerts. The project develops and evaluates the platform for accuracy, usability, and operational impact.
