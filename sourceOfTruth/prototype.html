@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Danielz Hove · Software Engineer</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --surface-2: #1A1A1A;
+  --ink: #FFFFFF;
+  --muted: #9CA3AF;
+  --rule: #1F1F1F;
+  --rule-2: #2A2A2A;
+  --accent: #C084FC;
+  --accent-soft: #2A1A3D;
+  --lime: #A3E635;
+  --lime-ink: #0A0A0A;
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+html { background: #0A0A0A; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle 700px at 10% -10%, rgba(192, 132, 252, 0.35), transparent 65%),
+    radial-gradient(circle 600px at 100% 40%, rgba(163, 230, 53, 0.18), transparent 60%),
+    radial-gradient(circle 700px at 30% 100%, rgba(192, 132, 252, 0.20), transparent 65%);
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { display: none; }
+}
+body.dz-locked { overflow: hidden; }
+.dz-page, .dz-page * { box-sizing: border-box; }
+.dz-page { position: relative; z-index: 1; }
+main.dz-page { flex: 1 0 auto; }
+.dz-page a { color: var(--accent); text-underline-offset: 3px; }
+.dz-page a:hover { color: var(--lime); }
+.dz-page a:focus-visible, .dz-page button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+.dz-page h1, .dz-page h2, .dz-page h3, .dz-page h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -0.02em; color: #fff; }
+.dz-page p { margin: 0; }
+.dz-page ul, .dz-page ol { margin: 0; padding: 0; list-style: none; }
+
+.dz-skip { position: absolute; left: 0.5rem; top: -4rem; background: var(--lime); color: var(--lime-ink); padding: 0.5rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; z-index: 100; }
+.dz-skip:focus { top: 0.5rem; }
+.dz-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Top Announcement Banner */
+.dz-banner {
+  background: var(--accent-soft);
+  border-bottom: 1px solid rgba(192, 132, 252, 0.35);
+  font-size: 0.82rem;
+  color: #F3E8FF;
+  position: relative;
+  z-index: 25;
+}
+.dz-banner[hidden] { display: none; }
+.dz-banner-in {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 0.35rem 0.75rem 0.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 40px;
+}
+.dz-banner-in p { line-height: 1.4; }
+.dz-banner-in strong { color: #fff; font-weight: 600; }
+.dz-banner-in a { color: var(--lime); font-weight: 600; text-decoration: none; margin-left: 0.35rem; white-space: nowrap; }
+.dz-banner-in a:hover { text-decoration: underline; color: var(--lime); }
+.dz-banner-close {
+  background: transparent;
+  border: 0;
+  color: #E9D5FF;
+  cursor: pointer;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.dz-banner-close:hover { background: rgba(255,255,255,0.08); color: #fff; }
+@media (max-width: 40rem) {
+  .dz-banner-in { padding-left: 1rem; font-size: 0.78rem; }
+}
+
+/* Sticky Header */
+.dz-header-shell { display: contents; }
+.dz-nav { position: sticky; top: 0; z-index: 20; background: rgba(10,10,10,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+.dz-nav-in { max-width: 78rem; margin-inline: auto; display: flex; align-items: center; gap: 0.85rem; padding: 0.5rem 1.5rem; min-height: 4rem; }
+.dz-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--accent); text-decoration: none; letter-spacing: -0.04em; padding: 0.5rem 0.5rem 0.5rem 0; display: inline-flex; align-items: center; min-height: 44px; flex: none; }
+.dz-brand:hover { color: var(--lime); }
+
+.dz-links-desk a, .dz-links-mob a, .dz-drawer a {
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #D1D5DB; text-decoration: none; padding: 0.7rem 0.8rem; border-radius: 999px;
+  white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px;
+}
+.dz-links-desk a:hover, .dz-links-mob a:hover, .dz-drawer a:hover { background: var(--surface-2); color: var(--accent); }
+.dz-links-desk a[aria-current="page"], .dz-links-mob a[aria-current="page"], .dz-drawer a[aria-current="page"] { color: var(--accent); background: var(--surface-2); }
+
+.dz-links-desk { display: flex; gap: 0.1rem; margin-left: auto; }
+.dz-links-mob { display: none; }
+
+/* Header Social Links (Desktop) */
+.dz-head-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-left: 0.75rem;
+  margin-left: 0.25rem;
+  border-left: 1px solid var(--rule-2);
+  flex: none;
+}
+.dz-head-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: #D1D5DB;
+  border: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.dz-head-socials a:hover {
+  color: var(--lime);
+  background: var(--surface-2);
+  border-color: var(--rule-2);
+}
+.dz-head-socials svg { width: 17px; height: 17px; }
+
+.dz-menu-toggle {
+  background: transparent;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 44px;
+}
+.dz-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.dz-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.dz-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.dz-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.dz-drawer {
+  position: absolute; top: 100%; left: 0; right: 0;
+  display: flex; flex-direction: column; align-items: stretch;
+  background: rgba(10,10,10,0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  max-height: 0; overflow: hidden; visibility: hidden;
+  transition: max-height 0.25s ease, visibility 0s linear 0.25s;
+}
+.dz-drawer.dz-open { max-height: 42rem; visibility: visible; transition: max-height 0.25s ease, visibility 0s linear 0s; }
+@media (prefers-reduced-motion: reduce) { .dz-drawer, .dz-drawer.dz-open { transition: none; } }
+.dz-drawer a { padding: 1rem 1.5rem; border-radius: 0; justify-content: flex-start; text-align: left; border-bottom: 1px solid var(--rule); min-height: 52px; }
+.dz-drawer a[aria-current="page"] { border-left: 3px solid var(--accent); padding-left: calc(1.5rem - 3px); }
+.dz-drawer-socials {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: rgba(20, 20, 20, 0.85);
+}
+.dz-drawer-socials a {
+  padding: 0.5rem 0.85rem; min-height: 40px; border: 1px solid var(--rule-2); border-radius: 999px;
+  font-size: 0.72rem; text-transform: none; letter-spacing: 0.02em; gap: 0.4rem;
+}
+
+@media (max-width: 64rem) {
+  .dz-nav-in { padding: 0.5rem 1rem; gap: 0.5rem; }
+  .dz-links-desk, .dz-head-socials { display: none; }
+  .dz-links-mob {
+    display: flex; gap: 0.1rem; margin-left: 0; overflow-x: auto; min-width: 0; flex: 1 1 auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-right: 0.25rem;
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%);
+  }
+  .dz-links-mob::-webkit-scrollbar { display: none; }
+  .dz-links-mob a { padding: 0.65rem 0.75rem; min-height: 40px; font-size: 0.72rem; }
+  .dz-menu-toggle { display: inline-flex; }
+}
+@media (min-width: 64rem) {
+  .dz-drawer, .dz-drawer.dz-open { display: none; max-height: 0; }
+}
+
+/* Multi-Page View Visibility */
+.dz-sec { padding-block: 4.5rem; position: relative; z-index: 1; }
+.dz-sec[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .dz-sec:not([hidden]) { animation: dzFadeIn 0.22s ease; }
+}
+@keyframes dzFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dz-sec-grid { max-width: 78rem; margin-inline: auto; padding-inline: 1.5rem; display: grid; grid-template-columns: 1fr; gap: 1.25rem; position: relative; }
+.dz-rail { display: none; }
+.dz-col { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
+@media (min-width: 56rem) {
+  .dz-sec-grid { grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; }
+  .dz-rail { display: flex; flex-direction: column; gap: 0.25rem; position: sticky; top: 6rem; align-self: start; padding-top: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+  .dz-route { color: var(--accent); font-weight: 600; }
+}
+@media (max-width: 40rem) {
+  .dz-sec { padding-block: 2.75rem; }
+  .dz-sec-grid { padding-inline: 1rem; }
+}
+
+/* Breadcrumb for Spatial Wayfinding */
+.dz-crumb { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.dz-crumb a { color: var(--accent); text-decoration: none; }
+.dz-crumb a:hover { color: var(--lime); text-decoration: underline; }
+
+.dz-eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; color: var(--accent); font-weight: 500; }
+.dz-h2 { font-size: clamp(2.2rem, 5.2vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: #fff; }
+.dz-lede { font-size: 1.12rem; color: var(--muted); max-width: 42rem; line-height: 1.7; }
+.dz-lede a { color: var(--lime); }
+.dz-name { font-size: clamp(3.3rem, 9.5vw, 6.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+.dz-bridge { font-size: 1.15rem; max-width: 38rem; color: var(--muted); line-height: 1.75; }
+.dz-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; }
+.dz-tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.25rem 0.7rem; border: 1px solid var(--rule-2); border-radius: 999px; color: var(--muted); background: var(--surface); }
+.dz-tag.dz-status.dz-live { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); font-weight: 600; }
+.dz-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.dz-page .dz-btn { font: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; padding: 0.85rem 1.5rem; border-radius: 999px; border: 2px solid var(--lime); background: var(--lime); color: #000; display: inline-flex; align-items: center; min-height: 44px; }
+.dz-page .dz-btn:hover, .dz-page .dz-btn:focus-visible { filter: brightness(1.1); color: #000; }
+.dz-page .dz-btn.dz-alt { background: transparent; color: var(--lime); }
+.dz-page .dz-btn.dz-alt:hover, .dz-page .dz-btn.dz-alt:focus-visible { background: var(--lime); color: #000; }
+.dz-page .dz-btn.dz-ghost { background: transparent; color: var(--muted); border-color: var(--rule-2); cursor: default; }
+
+/* Cards & Grids */
+.dz-split { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 48rem) { .dz-split { grid-template-columns: 1fr 1fr; } }
+.dz-split .dz-card { background: rgba(20, 20, 20, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--rule); border-radius: 16px; padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.dz-split .dz-card h3 { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.dz-split .dz-card .dz-v { font-size: 1.02rem; font-weight: 500; line-height: 1.55; color: #E5E7EB; }
+.dz-split .dz-card .dz-sub { color: var(--muted); font-size: 0.92rem; }
+.dz-split .dz-card .dz-go { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--lime); text-decoration: none; margin-top: auto; padding-top: 0.35rem; }
+.dz-split .dz-card .dz-go:hover { text-decoration: underline; }
+
+.dz-project { background: rgba(20, 20, 20, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--rule); border-radius: 16px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; }
+.dz-project h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #fff; }
+.dz-project .dz-summary { color: var(--muted); max-width: 44rem; line-height: 1.7; }
+
+.dz-funnel { display: grid; gap: 0; border-top: 1px solid var(--rule); counter-reset: dz-f; }
+.dz-funnel li { counter-increment: dz-f; display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0.75rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.dz-funnel li::before { content: counter(dz-f, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+.dz-funnel b { font-weight: 700; display: block; color: #fff; }
+.dz-funnel span { color: var(--muted); font-size: 0.9rem; }
+.dz-funnel .dz-go { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--lime); text-decoration: none; white-space: nowrap; padding: 0.5rem 0; display: inline-flex; align-items: center; min-height: 44px; }
+.dz-funnel .dz-go:hover { text-decoration: underline; }
+@media (max-width: 34rem) { .dz-funnel li { grid-template-columns: 2rem 1fr; } .dz-funnel .dz-go { grid-column: 2; } }
+
+.dz-docs-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 40rem) { .dz-docs-grid { grid-template-columns: 1fr 1fr; } }
+.dz-doc { background: rgba(20, 20, 20, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; color: inherit; text-decoration: none; }
+.dz-doc:hover { border-color: var(--accent); }
+.dz-doc h4 { font-size: 1.15rem; font-weight: 700; color: #fff; }
+.dz-doc p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+.dz-doc .dz-meta { margin-top: 0.35rem; }
+
+.dz-c4 { display: flex; flex-direction: column; gap: 1rem; border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem; background: rgba(20, 20, 20, 0.75); overflow-x: auto; }
+.dz-c4-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 40rem) { .dz-c4-row { grid-template-columns: 1fr; gap: 0.4rem; } }
+.dz-c4-row .dz-lvl { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; padding-top: 0.15rem; }
+.dz-c4-row .dz-desc { color: var(--muted); font-size: 0.94rem; line-height: 1.65; }
+.dz-c4-row .dz-desc b { color: #fff; font-weight: 700; }
+
+.dz-ascii { font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55; white-space: pre; overflow-x: auto; color: #E5E7EB; background: #050505; border: 1px solid var(--rule); border-radius: 12px; padding: 1.25rem; margin: 0; }
+
+.dz-abstract p { max-width: 44rem; line-height: 1.75; color: #E5E7EB; }
+.dz-block h3 { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+.dz-outline { counter-reset: dz-s; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.dz-outline li { counter-increment: dz-s; display: grid; grid-template-columns: 2.2rem 1fr; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.dz-outline li::before { content: counter(dz-s, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; padding-top: 0.2rem; }
+.dz-outline b { font-weight: 700; color: #fff; }
+.dz-outline span { color: var(--muted); font-size: 0.9rem; display: block; }
+.dz-copy { font: inherit; font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; color: var(--lime); background: var(--surface); border: 1px solid var(--rule-2); border-radius: 999px; padding: 0.5rem 0.85rem; font-weight: 600; min-height: 36px; }
+.dz-copy:hover { border-color: var(--lime); }
+
+.dz-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dz-filters button { font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--muted); background: var(--surface); border: 1px solid var(--rule-2); border-radius: 999px; padding: 0.55rem 1rem; min-height: 40px; }
+.dz-filters button:hover { color: var(--accent); border-color: var(--accent); }
+.dz-filters button[aria-pressed="true"] { color: var(--lime-ink); background: var(--lime); border-color: var(--lime); }
+.dz-year { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-top: 0.75rem; font-weight: 600; }
+.dz-posts { border-top: 1px solid var(--rule); }
+.dz-post { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+.dz-post h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; max-width: 44rem; }
+.dz-paper-title { font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; color: #fff; }
+.dz-post h3 a { color: #fff; text-decoration: none; }
+.dz-post h3 a:hover { color: var(--accent); }
+.dz-post .dz-meta { margin-top: 0.4rem; }
+
+.dz-timeline { border-left: 2px solid var(--rule-2); display: flex; flex-direction: column; gap: 1.75rem; padding-left: 1.5rem; }
+.dz-timeline li { position: relative; display: flex; flex-direction: column; gap: 0.25rem; }
+.dz-timeline li::before { content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.6rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.dz-timeline .dz-when { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+.dz-timeline h3 { font-size: 1.25rem; font-weight: 700; color: #fff; }
+.dz-timeline .dz-org { font-size: 0.95rem; color: var(--muted); }
+.dz-timeline p { font-size: 0.95rem; max-width: 40rem; color: var(--muted); line-height: 1.65; }
+.dz-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dz-chips li { font-size: 0.85rem; font-weight: 500; border: 1px solid var(--rule-2); border-radius: 999px; padding: 0.4rem 1rem; background: var(--surface); color: #D1D5DB; }
+
+.dz-rows { border-top: 1px solid var(--rule); }
+.dz-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.dz-row .dz-k { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); width: 7rem; flex: none; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.dz-row .dz-v { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; user-select: all; font-weight: 500; color: #E5E7EB; }
+.dz-row .dz-v a { color: var(--lime); }
+
+/* Footer */
+.dz-foot {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.dz-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dz-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 44px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--surface);
+  color: #E5E7EB;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.dz-socials a:hover { border-color: var(--lime); color: var(--lime); }
+.dz-socials svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 40rem) {
+  .dz-foot { padding: 2rem 1rem 2.5rem; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="dz-page dz-header-shell">
+  <a class="dz-skip" href="#main">Skip to content</a>
+
+  <!-- Top Announcement Banner (Dismissible) -->
+  <div class="dz-banner" role="region" aria-label="Site announcement" id="dz-banner">
+    <div class="dz-banner-in">
+      <p><strong>Available:</strong> Remote software engineering contracts &amp; custom web systems implementation. <a href="#contact">Get in touch →</a></p>
+      <button type="button" class="dz-banner-close" id="dz-banner-close" aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
+
+  <!-- Sticky Multi-Page Header with Social Links -->
+  <header class="dz-nav">
+    <div class="dz-nav-in">
+      <a class="dz-brand" href="#home" aria-label="Danielz Hove, home">Danielz Hove</a>
+      <nav class="dz-links-desk" aria-label="Site pages">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#building" data-route="building">Building</a>
+        <a href="#docs" data-route="docs">Docs</a>
+        <a href="#case-study" data-route="case-study">Case Study</a>
+        <a href="#articles" data-route="articles">Articles</a>
+        <a href="#about" data-route="about">About</a>
+        <a href="#contact" data-route="contact">Contact</a>
+      </nav>
+      <div class="dz-head-socials" aria-label="Social links">
+        <a href="https://github.com/Danielz-Hove" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/danielz-hove-4504911a1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <a href="https://wa.me/263783837811" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in new tab)" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.44 15.2L2 22l4.94-1.3A9.94 9.94 0 1 0 12.04 2m0 18.15a8.18 8.18 0 0 1-4.18-1.15l-.3-.18-2.93.77.78-2.86-.2-.3a8.2 8.2 0 1 1 6.83 3.72m4.5-6.15c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.64.8-.78.97-.29.18-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5s.25-.29.37-.43.16-.25.25-.41.04-.31-.02-.43-.55-1.33-.76-1.82-.4-.42-.55-.42h-.47a.9.9 0 0 0-.65.31 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61a2.5 2.5 0 0 0 1.65-1.17 2.04 2.04 0 0 0 .14-1.16c-.06-.11-.22-.17-.47-.29Z"/></svg>
+        </a>
+      </div>
+      <nav class="dz-links-mob" aria-label="Quick pages">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#building" data-route="building">Building</a>
+        <a href="#docs" data-route="docs">Docs</a>
+        <a href="#case-study" data-route="case-study">Case Study</a>
+      </nav>
+      <button class="dz-menu-toggle" type="button" aria-expanded="false" aria-controls="dz-nav-drawer" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="dz-drawer" id="dz-nav-drawer">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#building" data-route="building">Building</a>
+      <a href="#docs" data-route="docs">Docs</a>
+      <a href="#case-study" data-route="case-study">Case Study</a>
+      <a href="#articles" data-route="articles">Articles</a>
+      <a href="#about" data-route="about">About</a>
+      <a href="#contact" data-route="contact">Contact</a>
+      <div class="dz-drawer-socials" aria-label="Social links">
+        <a href="https://github.com/Danielz-Hove" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="dz-sr"> (opens in new tab)</span></a>
+        <a href="https://www.linkedin.com/in/danielz-hove-4504911a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="dz-sr"> (opens in new tab)</span></a>
+        <a href="https://wa.me/263783837811" target="_blank" rel="noopener noreferrer">WhatsApp ↗<span class="dz-sr"> (opens in new tab)</span></a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="main" class="dz-page" tabindex="-1">
+
+  <!-- PAGE: HOME -->
+  <section class="dz-sec" id="page-home" data-page="home" data-title="Danielz Hove · Software Engineer" aria-labelledby="home-h">
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/</span><span>home</span></div>
+      <div class="dz-col">
+        <h1 class="dz-name" id="home-h">Danielz Hove</h1>
+        <p class="dz-bridge">Software engineer based in Zimbabwe. Black African, independent remote contractor, and builder of secure, scalable, user-focused web solutions.</p>
+
+        <div class="dz-split">
+          <div class="dz-card">
+            <h3>Day Job</h3>
+            <p class="dz-v">Mid-level web developer at Spade Tails Global Inc.</p>
+            <p class="dz-sub">WordPress platforms, hosting and databases.</p>
+            <a class="dz-go" href="#about">/about/ → experience &amp; education</a>
+          </div>
+          <div class="dz-card">
+            <h3>Building</h3>
+            <p class="dz-v">The World Bank warns that "Zimbabwe's trade costs are roughly 1.4 times those of coastal economies" (World Bank, September 2026). A disputed tariff code can leave a truck at Beitbridge for days — each lost day costs an estimated US$200 to US$500.</p>
+            <p class="dz-sub">Engineering a decision-support platform to address this bottleneck.</p>
+            <a class="dz-go" href="#case-study">/case-study/ → read the paper</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="dz-eyebrow" style="margin-bottom:0.75rem">Start here</p>
+          <ol class="dz-funnel">
+            <li><div><b>See what I'm building</b><span>The platform implementation, what it does, and why it exists</span></div><a class="dz-go" href="#building">/building/ →</a></li>
+            <li><div><b>Read the documentation</b><span>Architecture, C4 model, decisions, API notes</span></div><a class="dz-go" href="#docs">/docs/ →</a></li>
+            <li><div><b>Read the case study</b><span>The grounded problem and formal write-up behind the build</span></div><a class="dz-go" href="#case-study">/case-study/ →</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: BUILDING -->
+  <section class="dz-sec" id="page-building" data-page="building" data-title="Building · Danielz Hove" aria-labelledby="building-h" hidden>
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/building/</span><span>side project</span></div>
+      <div class="dz-col">
+        <nav class="dz-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Building</span></nav>
+        <div>
+          <p class="dz-eyebrow">Building</p>
+          <h2 class="dz-h2" id="building-h">What I'm building</h2>
+        </div>
+        <p class="dz-lede">One engineering build takes most of my time outside work. UNCTAD finds that "non-tariff measures drive trade costs for most countries, exceeding tariffs in 88% of cases" (UNCTAD Global Trade Update, May 2026). The system directly implements the workflows needed to reduce this friction.</p>
+
+        <article class="dz-project">
+          <div class="dz-meta">
+            <span>Active</span>
+            <span class="dz-tag dz-status dz-live">continuous development</span>
+            <span class="dz-tag">2025 — present</span>
+          </div>
+          <h3>Cross-Border Customs Decision-Support Platform</h3>
+          <p class="dz-summary">The platform maps shipments to HS codes, calculates duty, VAT and surcharges before the truck leaves the warehouse, checks whether a shipment qualifies for preferential duty, and generates a compliance pack for the border.</p>
+          <div class="dz-btns">
+            <a class="dz-btn" href="#case-study">Read the paper →</a>
+            <a class="dz-btn dz-alt" href="#docs">Architecture and docs</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: DOCS -->
+  <section class="dz-sec" id="page-docs" data-page="docs" data-title="Docs · Danielz Hove" aria-labelledby="docs-h" hidden>
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/docs/</span><span>documentation</span></div>
+      <div class="dz-col">
+        <nav class="dz-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Docs</span></nav>
+        <div>
+          <p class="dz-eyebrow">Docs</p>
+          <h2 class="dz-h2" id="docs-h">Project documentation</h2>
+        </div>
+        <p class="dz-lede">Architecture, decisions and reference material for the customs decision-support platform. Written as the system develops, so some pages are stubs.</p>
+
+        <div class="dz-block">
+          <h3>C4 model</h3>
+          <div class="dz-c4" aria-label="C4 model summary">
+            <div class="dz-c4-row"><span class="dz-lvl">Level 1 · Context</span><div class="dz-desc"><b>Who uses it and what it talks to.</b> Freight operators, clearing agents and compliance officers interact with the platform. It reads from ZIMRA tariff data, SADC trade agreements and gazetted statutory instruments.</div></div>
+            <div class="dz-c4-row"><span class="dz-lvl">Level 2 · Container</span><div class="dz-desc"><b>What runs and where.</b> A Laravel monolith serving a web UI and a JSON API; a MySQL database; a scheduled worker that pulls regulatory updates; a small SPA for the duty calculator.</div></div>
+            <div class="dz-c4-row"><span class="dz-lvl">Level 3 · Component</span><div class="dz-desc"><b>What's inside the monolith.</b> Duty calculation engine, rules-of-origin resolver, document generator, statutory-instrument tracker, user and permissions layer.</div></div>
+            <div class="dz-c4-row"><span class="dz-lvl">Level 4 · Code</span><div class="dz-desc"><b>Classes and their relationships.</b> Sketched in the repository; will be published here when the API stabilises.</div></div>
+          </div>
+        </div>
+
+        <div class="dz-block">
+          <h3>Level 1 in one picture</h3>
+          <pre class="dz-ascii" aria-label="Context diagram">  Freight operator ─┐
+  Clearing agent  ──┤      ┌─────────────────────────┐       ┌──────────────┐
+  Compliance off. ──┼────▶ │ Customs Decision-Support │ ────▶ │  MySQL       │
+                    │      │ Platform                 │       └──────────────┘
+                    │      │                          │
+                    │      │  duty · compliance ·     │       ┌──────────────┐
+                    │      │  rules of origin         │ ────▶ │ ZIMRA tariff │
+                    │      └─────────────────────────┘       │ SADC trade   │
+                    │                 ▲                      │ SI gazette   │
+                    │                 │                      └──────────────┘
+                    │        scheduled worker
+                    └─────────────────┘</pre>
+        </div>
+
+        <div class="dz-docs-grid">
+          <div class="dz-doc"><h4>Architecture overview</h4><p>Container-level view: what runs where, and how data flows between regulatory sources and the user.</p><p class="dz-meta"><span class="dz-tag">~10 min</span><span class="dz-tag">drafting</span></p></div>
+          <div class="dz-doc"><h4>Duty calculation engine</h4><p>How HS codes map to duty rates, VAT and surtaxes across SADC member states.</p><p class="dz-meta"><span class="dz-tag">~12 min</span><span class="dz-tag">drafting</span></p></div>
+          <div class="dz-doc"><h4>Rules-of-origin resolver</h4><p>Automating the UNDP rules-of-origin guidance into a decision tree against a bill of materials.</p><p class="dz-meta"><span class="dz-tag">~8 min</span><span class="dz-tag">drafting</span></p></div>
+          <div class="dz-doc"><h4>Architecture decision records</h4><p>Why Laravel, why a monolith first, why MySQL, and why SI tracking is a background job.</p><p class="dz-meta"><span class="dz-tag">ADR log</span><span class="dz-tag dz-status dz-live">active</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: CASE STUDY (Grounded Problem & Paper) -->
+  <section class="dz-sec" id="page-case-study" data-page="case-study" data-title="Case Study · Danielz Hove" aria-labelledby="case-study-h" hidden>
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/case-study/</span><span>system &amp; paper</span></div>
+      <div class="dz-col">
+        <nav class="dz-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Case Study</span></nav>
+        <div>
+          <p class="dz-eyebrow">System Implementation · Grounded Problem</p>
+          <h2 class="dz-h2 dz-paper-title" id="case-study-h">Development and Evaluation of a Cross-Border Customs Duty and Compliance Decision-Support Platform for Freight and Logistics Operators on Zimbabwe-Linked Southern African Trade Corridors</h2>
+        </div>
+        <p class="dz-meta"><span>Danielz Hove</span><span>2026</span><span>Zimbabwe</span><span class="dz-tag">drafting</span></p>
+        <div class="dz-abstract">
+          <h3>Problem &amp; Implementation Overview</h3>
+          <p>UNCTAD finds that "non-tariff measures drive trade costs for most countries, exceeding tariffs in 88% of cases" (UNCTAD Global Trade Update, May 2026). The World Bank warns that "Zimbabwe's trade costs are roughly 1.4 times those of coastal economies" (World Bank, September 2026). This paper describes a platform that maps shipments to HS codes, checks regional trade agreements, runs rules-of-origin calculations, and tracks gazetted statutory instruments.</p>
+        </div>
+        <div class="dz-btns">
+          <a class="dz-btn" href="https://danielz.space/case-study/paper-slug/" target="_blank" rel="noopener noreferrer">Read paper ↗<span class="dz-sr"> (opens in new tab)</span></a>
+          <span class="dz-btn dz-ghost" aria-disabled="true">PDF · drafting</span>
+        </div>
+        <div class="dz-block">
+          <h3>Contents</h3>
+          <ol class="dz-outline">
+            <li><div><b>Introduction</b><span>The compliance burden on Zimbabwe-linked corridors</span></div></li>
+            <li><div><b>System Architecture</b><span>Engineering design and development of the platform</span></div></li>
+            <li><div><b>Evaluation</b><span>Testing against real clearing workflows</span></div></li>
+            <li><div><b>Discussion</b><span>Limitations and next engineering iterations</span></div></li>
+            <li><div><b>References</b><span>Sources, linked where possible</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: ARTICLES -->
+  <section class="dz-sec" id="page-articles" data-page="articles" data-title="Articles · Danielz Hove" aria-labelledby="articles-h" hidden>
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/articles/</span><span>notes</span></div>
+      <div class="dz-col">
+        <nav class="dz-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Articles</span></nav>
+        <div>
+          <p class="dz-eyebrow">Articles</p>
+          <h2 class="dz-h2" id="articles-h">Notes on trade and customs</h2>
+        </div>
+        <p class="dz-lede">Short engineering notes on customs duty, trade rules and freight across Southern Africa — written while building the platform.</p>
+
+        <div class="dz-filters" role="group" aria-label="Filter articles">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="customs" aria-pressed="false">Customs</button>
+          <button type="button" data-filter="trade" aria-pressed="false">Trade rules</button>
+          <button type="button" data-filter="freight" aria-pressed="false">Freight</button>
+          <button type="button" data-filter="afcfta" aria-pressed="false">AfCFTA</button>
+        </div>
+        <p class="dz-sr" id="dz-filter-status" role="status" aria-live="polite"></p>
+
+        <div class="dz-posts" id="posts">
+          <p class="dz-year" data-year="2026">2026</p>
+          <article class="dz-post" data-tags="customs"><h3><a href="#case-study">ZIMRA's PAA System Is Live. Your Clearing Agent's Spreadsheet Is Not.</a></h3><p class="dz-meta"><span class="dz-tag">5 min</span><span class="dz-tag">Customs</span></p></article>
+          <article class="dz-post" data-tags="trade freight"><h3><a href="#case-study">The World Bank Says Zimbabwe's Trade Costs Are 1.4x Coastal Economies. We Built the Fix.</a></h3><p class="dz-meta"><span class="dz-tag">7 min</span><span class="dz-tag">Trade rules</span></p></article>
+          <article class="dz-post" data-tags="trade afcfta"><h3><a href="#case-study">UNCTAD: Non-Tariff Measures Cost More Than Tariffs for 88% of Countries.</a></h3><p class="dz-meta"><span class="dz-tag">6 min</span><span class="dz-tag">Trade rules</span></p></article>
+          <article class="dz-post" data-tags="freight"><h3><a href="#case-study">SAAFF Says $1,400 Per Truck Per Day. We Say That's a Planning Problem.</a></h3><p class="dz-meta"><span class="dz-tag">5 min</span><span class="dz-tag">Freight</span></p></article>
+          <article class="dz-post" data-tags="customs"><h3><a href="#case-study">SI 215, Public Notice 59, HS 2028: How Do You Track It All Before the Truck Loads?</a></h3><p class="dz-meta"><span class="dz-tag">4 min</span><span class="dz-tag">Customs</span></p></article>
+          <p class="dz-year" data-year="2025">2025</p>
+          <article class="dz-post" data-tags="afcfta trade"><h3><a href="#case-study">CZI Says 47% Idle Capacity Could Serve AfCFTA Exports.</a></h3><p class="dz-meta"><span class="dz-tag">8 min</span><span class="dz-tag">AfCFTA</span></p></article>
+          <article class="dz-post" data-tags="customs trade"><h3><a href="#case-study">From Gazette to Gate: Real-Time Statutory Instrument Tracking.</a></h3><p class="dz-meta"><span class="dz-tag">6 min</span><span class="dz-tag">Customs</span></p></article>
+          <article class="dz-post" data-tags="trade"><h3><a href="#case-study">UNDP Published a Rules-of-Origin Guide. We Automated It.</a></h3><p class="dz-meta"><span class="dz-tag">5 min</span><span class="dz-tag">Trade rules</span></p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: ABOUT (Merged Bio + Employment + Education) -->
+  <section class="dz-sec" id="page-about" data-page="about" data-title="About · Danielz Hove" aria-labelledby="about-h" hidden>
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/about/</span><span>bio &amp; cv</span></div>
+      <div class="dz-col">
+        <nav class="dz-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>About</span></nav>
+        <div>
+          <p class="dz-eyebrow">About</p>
+          <h2 class="dz-h2" id="about-h">Engineering with attention to security</h2>
+        </div>
+        <p class="dz-lede">I help businesses and organisations launch and scale reliable digital platforms. My work spans full-stack development, site reliability, security and quality assurance.</p>
+
+        <div class="dz-block">
+          <h3>Employment</h3>
+          <ol class="dz-timeline">
+            <li>
+              <span class="dz-when">2024 to present</span>
+              <h3>Mid-level web developer</h3>
+              <span class="dz-org">Spade Tails Global Inc</span>
+              <p>Build and maintain custom WordPress themes. Manage hosting, domains and databases through cPanel and WHM.</p>
+            </li>
+            <li>
+              <span class="dz-when">2024 to 2025</span>
+              <h3>Software engineering intern</h3>
+              <span class="dz-org">B.U.S.E Innovation Hub</span>
+              <p>Developed in Laravel, PHP, JavaScript and MySQL. Worked on multi-factor authentication and endpoint security.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="dz-block">
+          <h3>Education</h3>
+          <ol class="dz-timeline">
+            <li>
+              <span class="dz-when">2021 to 2025</span>
+              <h3>BSc Honours, Software Engineering</h3>
+              <span class="dz-org">University · Zimbabwe</span>
+              <p>Core coursework in software design, databases, networking, security and human-centred systems.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="dz-block">
+          <h3>Stack</h3>
+          <ul class="dz-chips">
+            <li>HTML5 and CSS3</li><li>JavaScript (ES6+)</li><li>PHP and Laravel</li><li>WordPress</li><li>Git</li><li>Agile</li><li>Responsive design</li>
+          </ul>
+        </div>
+
+        <div class="dz-btns">
+          <a class="dz-btn dz-alt" href="https://danielz.space/wp-content/uploads/2025/05/Resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé (PDF) ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: CONTACT -->
+  <section class="dz-sec" id="page-contact" data-page="contact" data-title="Contact · Danielz Hove" aria-labelledby="contact-h" hidden>
+    <div class="dz-sec-grid">
+      <div class="dz-rail" aria-hidden="true"><span class="dz-route">/contact/</span><span>get in touch</span></div>
+      <div class="dz-col">
+        <nav class="dz-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Contact</span></nav>
+        <div>
+          <p class="dz-eyebrow">Contact</p>
+          <h2 class="dz-h2" id="contact-h">Let's talk</h2>
+        </div>
+        <p class="dz-lede">I usually reply within two working days. If you're writing about the platform, the docs or the case study, mention it in the subject line so it reaches the right pile.</p>
+        <div class="dz-rows">
+          <div class="dz-row"><span class="dz-k">Email</span><span class="dz-v" id="mail">hovedanielz+Dev@gmail.com</span><button class="dz-copy" type="button" data-copy-from="mail">copy</button></div>
+          <div class="dz-row"><span class="dz-k">Phone</span><span class="dz-v" id="tel">+263 783837811</span><button class="dz-copy" type="button" data-copy-from="tel">copy</button></div>
+          <div class="dz-row"><span class="dz-k">WhatsApp</span><span class="dz-v"><a href="https://wa.me/263783837811" target="_blank" rel="noopener noreferrer">wa.me/263783837811 ↗</a></span></div>
+          <div class="dz-row"><span class="dz-k">LinkedIn</span><span class="dz-v"><a href="https://www.linkedin.com/in/danielz-hove-4504911a1/" target="_blank" rel="noopener noreferrer">danielz-hove ↗</a></span></div>
+          <div class="dz-row"><span class="dz-k">GitHub</span><span class="dz-v"><a href="https://github.com/Danielz-Hove" target="_blank" rel="noopener noreferrer">Danielz-Hove ↗</a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Global Footer -->
+<div class="dz-page">
+  <footer class="dz-foot">
+    <span>© 2026 Danielz Hove. All rights reserved.</span>
+    <nav class="dz-socials" aria-label="Footer social links">
+      <a href="https://github.com/Danielz-Hove" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+        <span>GitHub ↗</span><span class="dz-sr"> (opens in new tab)</span>
+      </a>
+      <a href="https://www.linkedin.com/in/danielz-hove-4504911a1/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        <span>LinkedIn ↗</span><span class="dz-sr"> (opens in new tab)</span>
+      </a>
+      <a href="https://wa.me/263783837811" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.44 15.2L2 22l4.94-1.3A9.94 9.94 0 1 0 12.04 2m0 18.15a8.18 8.18 0 0 1-4.18-1.15l-.3-.18-2.93.77.78-2.86-.2-.3a8.2 8.2 0 1 1 6.83 3.72m4.5-6.15c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.64.8-.78.97-.29.18-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5s.25-.29.37-.43.16-.25.25-.41.04-.31-.02-.43-.55-1.33-.76-1.82-.4-.42-.55-.42h-.47a.9.9 0 0 0-.65.31 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61a2.5 2.5 0 0 0 1.65-1.17 2.04 2.04 0 0 0 .14-1.16c-.06-.11-.22-.17-.47-.29Z"/></svg>
+        <span>WhatsApp ↗</span><span class="dz-sr"> (opens in new tab)</span>
+      </a>
+      <a href="mailto:hovedanielz+Dev@gmail.com">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+        <span>Email</span>
+      </a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+(function () {
+  /* 1. Dismissible Announcement Banner */
+  var banner = document.getElementById('dz-banner');
+  var bannerClose = document.getElementById('dz-banner-close');
+  if (banner) {
+    try {
+      if (sessionStorage.getItem('dz-banner-dismissed') === '1') banner.hidden = true;
+    } catch (e) {}
+    if (bannerClose) {
+      bannerClose.addEventListener('click', function () {
+        banner.hidden = true;
+        try { sessionStorage.setItem('dz-banner-dismissed', '1'); } catch (e) {}
+      });
+    }
+  }
+
+  /* 2. Mobile Navigation Drawer */
+  var toggle = document.querySelector('.dz-menu-toggle');
+  var drawer = document.getElementById('dz-nav-drawer');
+  function closeDrawer(restoreFocus) {
+    if (!drawer || !toggle) return;
+    drawer.classList.remove('dz-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('dz-locked');
+    if (restoreFocus && drawer.contains(document.activeElement)) toggle.focus();
+  }
+  if (toggle && drawer) {
+    toggle.addEventListener('click', function () {
+      var isOpen = drawer.classList.contains('dz-open');
+      if (isOpen) {
+        closeDrawer(true);
+      } else {
+        drawer.classList.add('dz-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('dz-locked');
+        var first = drawer.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { closeDrawer(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('dz-open')) closeDrawer(true);
+    });
+  }
+
+  /* 3. Single-File Multi-Page Router */
+  var pages = document.querySelectorAll('[data-page]');
+  var navLinks = document.querySelectorAll('[data-route]');
+  var main = document.getElementById('main');
+
+  function parseRoute() {
+    var raw = (location.hash || '#home').slice(1);
+    var parts = raw.split('?');
+    var route = parts[0] || 'home';
+    var params = new URLSearchParams(parts[1] || '');
+    var valid = document.querySelector('[data-page="' + route + '"]');
+    if (!valid) route = 'home';
+    return { route: route, params: params };
+  }
+
+  function renderRoute(moveFocus) {
+    var parsed = parseRoute();
+    pages.forEach(function (sec) {
+      var active = sec.getAttribute('data-page') === parsed.route;
+      sec.hidden = !active;
+      if (active && sec.getAttribute('data-title')) {
+        document.title = sec.getAttribute('data-title');
+      }
+    });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute('data-route') === parsed.route) {
+        a.setAttribute('aria-current', 'page');
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+    if (parsed.route === 'articles') {
+      var tag = parsed.params.get('tag') || 'all';
+      applyFilter(tag, false);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (moveFocus && main) main.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('hashchange', function () { renderRoute(true); });
+
+  /* 4. Copy Buttons */
+  document.querySelectorAll('.dz-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = document.getElementById(b.getAttribute('data-copy-from'));
+      if (!src) return;
+      var text = src.innerText;
+      function done() {
+        var orig = b.textContent;
+        b.textContent = 'copied';
+        setTimeout(function () { b.textContent = orig; }, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else { done(); }
+    });
+  });
+
+  /* 5. Article Tag Filtering (Synced with Hash URL) */
+  var filterBtns = document.querySelectorAll('.dz-filters button');
+  var posts = document.querySelectorAll('#posts .dz-post');
+  var years = document.querySelectorAll('#posts .dz-year');
+  var filterStatus = document.getElementById('dz-filter-status');
+
+  function applyFilter(filter, updateHash) {
+    var shown = 0;
+    filterBtns.forEach(function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    posts.forEach(function (p) {
+      var tags = (p.getAttribute('data-tags') || '').split(/\s+/);
+      var show = filter === 'all' || tags.indexOf(filter) !== -1;
+      p.hidden = !show;
+      if (show) shown++;
+    });
+    years.forEach(function (y) {
+      var next = y.nextElementSibling;
+      var any = false;
+      while (next && !next.classList.contains('dz-year')) {
+        if (next.classList.contains('dz-post') && !next.hidden) { any = true; break; }
+        next = next.nextElementSibling;
+      }
+      y.hidden = !any;
+    });
+    if (filterStatus) filterStatus.textContent = shown + (shown === 1 ? ' note shown' : ' notes shown');
+    if (updateHash) {
+      var target = filter === 'all' ? '#articles' : '#articles?tag=' + encodeURIComponent(filter);
+      if (location.hash !== target) history.replaceState(null, '', target);
+    }
+  }
+
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyFilter(b.getAttribute('data-filter'), true);
+    });
+  });
+
+  /* Initial boot */
+  renderRoute(false);
+})();
+</script>
+</body>
+</html>
